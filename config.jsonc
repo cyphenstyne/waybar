@@ -1,0 +1,109 @@
+{
+  "position": "top",
+
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+
+  "modules-center": [
+    "clock"
+  ],
+
+  "modules-right": [
+    "custom/dnd",
+    "power-profiles-daemon",
+    "tray",
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "battery",
+    "custom/powermenu"
+  ],
+
+  "clock": {
+    "format": "{:%a %d | %I:%M %p}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "battery": {
+    "interval": 10,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "<span size='13000' foreground='#a6e3a1'>{icon}</span> {capacity}%",
+    "format-warning": "<span size='13000' foreground='#B1E3AD'>{icon}</span> {capacity}%",
+    "format-critical": "<span size='13000' foreground='#E38C8F'>{icon}</span> {capacity}%",
+    "format-charging": "<span size='13000' foreground='#B1E3AD'></span> {capacity}%",
+    "format-plugged": "<span size='13000' foreground='#B1E3AD'></span> {capacity}%",
+    "format-full": "<span size='13000' foreground='#B1E3AD'></span> {capacity}%",
+    "format-icons": [" ", " ", " ", " ", " "],
+    "tooltip-format": "{time}"
+  },
+
+  "network": {
+    "on-click": "nm-applet",
+    "format-wifi": "<span size='13000' foreground='#f5e0dc'>󰖩 </span>",
+    "format-ethernet": "<span size='13000' foreground='#f5e0dc'>󰈀</span>",
+    "format-linked": "{ifname} (No IP)",
+    "format-disconnected": "<span size='13000' foreground='#f5e0dc'>󰖪 </span>",
+    "tooltip-format-wifi": "{essid}, Signal: {signalStrength}%"
+  },
+
+  "bluetooth": {
+    "format": "{icon}",
+    "format-off": "<span size='13000' foreground='#f38ba8'>󰂲</span>",
+    "format-on": "<span size='13000' foreground='#89b4fa'>󰂯</span>",
+    "format-connected": "<span size='13000' foreground='#89b4fa'>󰂯</span>",
+    
+    // Add this line to force the icon when the adapter is disabled/unavailable
+    "format-disabled": "<span size='13000' foreground='#f38ba8'>󰂲</span>", 
+
+    "tooltip-format-off": "Bluetooth Off",
+    "tooltip-format-on": "Bluetooth On – No Devices",
+    "tooltip-format-connected": "Bluetooth Connected {num_connections} device(s)",
+    "tooltip-format-disabled": "Bluetooth Disabled/Unavailable",
+
+    "tooltip": true
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " ",
+    "format-icons": {
+      "default": ["  ", "  ", "  "]
+    },
+    "on-click": "pavucontrol"
+  },
+
+  "tray": {
+    "spacing": 6
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power Profile: {profile}",
+    "format-icons": {
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
+  },
+
+  "custom/powermenu": {
+  "format": "",
+  "tooltip": false,
+  "on-click": "~/.config/waybar/scripts/powermenu.sh",
+  "return-type": "none"
+  },
+  
+  "custom/dnd": {
+  "exec": "~/.config/waybar/scripts/dnd_toggle.sh poll",
+  "on-click": "~/.config/waybar/scripts/dnd_toggle.sh toggle",
+  "return-type": "json",
+  "interval": 2,
+  "tooltip": true
+  }
+
+
+}
